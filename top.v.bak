@@ -1,0 +1,27 @@
+module top (
+    input  wire Clock_in,
+    input  wire nReset,
+	 input wire [3:0] Count_in,
+	 input wire M,
+	 output wire SlowClock,
+	  output wire [2:0] STATE,       // current state
+    output wire [2:0] NEXT_STATE   // next state
+	 
+);
+
+   ClockDivider CD1 (
+        .Clock_in(Clock_in),
+        .nReset(nReset),
+        .Clk(Clock_in),      // or falling-edge clock
+        .Clock_out(SlowClock)
+    );
+
+    counter3_fsm u2 (
+        .CLK(SlowClock),
+        .nRESET(nReset),
+        .M(M),
+        .STATE(STATE),
+		  .NEXT_STATE(NEXT_STATE)
+    );
+
+endmodule

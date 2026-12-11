@@ -1,0 +1,32 @@
+
+
+module ClockDivider (
+    input  wire Clock_in,   // 50 MHz input
+    input  wire nReset,     // async reset, active low
+    input  wire Clk,        // falling-edge trigger
+    output reg  Clock_out   // divided clock
+);
+
+    // Divide 50,000,000 Hz to 2 Hz
+    localparam DIV_VALUE = 12_500_000;  // half-period counter
+
+    reg [31:0] counter;
+
+    // Falling-edge triggered + asynchronous reset
+    always @(negedge Clk or negedge nReset) begin
+        if (!nReset) begin
+            counter    <= 0;
+            Clock_out  <= 0;
+        end 
+        else begin
+            if (counter == DIV_VALUE - 1) begin
+                counter   <= 0;
+                Clock_out <= ~Clock_out;   // toggle output
+            end 
+            else begin
+                counter <= counter + 1;
+            end
+        end
+    end
+
+endmodule
